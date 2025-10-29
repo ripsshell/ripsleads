@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "title": "RipsLeads Metrics",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Scrapes Over Time",
+        "targets": [
+          { "expr": "ripsleads_scrape_total" }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Leads Found",
+        "targets": [
+          { "expr": "ripsleads_leads_total" }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Scrape Duration",
+        "targets": [
+          { "expr": "ripsleads_scrape_duration_seconds" }
+        ]
+      }
+    ]
+  }
+}

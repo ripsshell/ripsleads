@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ripsleads-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ripsleads
+  template:
+    metadata:
+      labels:
+        app: ripsleads
+    spec:
+      containers:
+      - name: ripsleads-api
+        image: yourdockerhub/ripsleads:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: CONFIG_FILE
+          value: /app/config.yaml
+        volumeMounts:
+        - mountPath: /app/config.yaml
+          name: config-volume
+          subPath: config.yaml
+      volumes:
+      - name: config-volume
+        configMap:
+          name: ripsleads-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ripsleads-api
+spec:
+  selector:
+    app: ripsleads
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000

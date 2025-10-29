@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+lxml
+PyYAML
+playwright
+dnspython
+sqlalchemy
+psycopg2-binary
+redis
+click

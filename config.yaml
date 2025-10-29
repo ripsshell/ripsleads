@@ -1,0 +1,24 @@
+start_urls:
+  - "https://www.example.com/team"
+  - "https://www.example.com/contact"
+max_depth: 2
+min_delay: 1
+max_delay: 3
+output_csv: "data/leads/leads.csv"
+output_json: "data/leads/leads.json"
+whitelist:
+  - "example.com"
+blacklist:
+  - "facebook.com"
+user_agent: "RipsLeadsBot/Enterprise"
+js_rendering: true
+clearbit_api_key: "your_clearbit_api_key_here"
+smtp_probe: false
+redis_host: "localhost"
+redis_port: 6379
+db_url: "postgresql://rips:Ireyimika24!@localhost/ripsleads"
+proxies:
+  - "http://proxy1.example.com:8080"
+  - "http://proxy2.example.com:8080"
+audit_log_path: "audit/audit.log"
+idle_sleep: 5
